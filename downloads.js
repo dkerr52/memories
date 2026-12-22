@@ -16,18 +16,21 @@ if(n===1){
       y+=leading;
     }
   }
+  function followUps(questions){
+    for(const question of questions){
+      text("•",54,y,11);
+      paragraph(question,normal,11,14,66);
+    }
+  }
   paragraph(item.question,bold,12,16);
   y+=8;
   text(item.writingHeading,54,y,11,bold,maroon);
   y+=15;
-  paragraph(item.writing,normal,11,14);
+  followUps(item.writing);
   y+=9;
   text(item.interviewHeading,54,y,11,bold,maroon);
   y+=15;
-  for(const question of item.interview){
-    text("•",54,y,11);
-    paragraph(question,normal,11,14,66);
-  }
+  followUps(item.interview);
   y+=7;
   paragraph(guidance,italic,10,13);
   y+=8;
