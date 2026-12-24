@@ -67,9 +67,11 @@ footer .footer-byline{font:12px/1.5 Arial,sans-serif;color:#756a69;margin:6px au
 .contact-email{margin:9px auto 12px}.contact-email a{display:inline-block;background:#fffdf8;border:1px solid #a88591;border-radius:6px;padding:9px 23px;color:#75364c;text-decoration:none;font:italic 16px/1.45 Georgia,serif}.contact-email a:hover{background:#f8eef0;border-color:#75364c}.contact-email a:focus-visible{outline:2px solid #75364c;outline-offset:3px}
 .subscribe-cta{margin:21px auto 10px;text-align:center}.subscribe-cta a{display:inline-block;padding:10px 17px;border:1px solid #8d5e71;border-radius:6px;background:#fffdf8;color:#75364c;font:600 14px/1.4 Arial,sans-serif;text-decoration:none}.subscribe-cta a:hover{background:#f8eef0}.subscribe-cta a:focus-visible{outline:2px solid #75364c;outline-offset:3px}.subscribe-cta p{font:12px/1.45 Arial,sans-serif;color:#756a69;margin:7px auto 0}
 .download-help{font:13px/1.45 Arial,sans-serif;color:#756a69;margin:1px auto 12px}
-.share{margin:12px auto 18px}
-.share button{font-weight:600}
-.share button:hover{background:#f8eef0}
+.share{margin:12px auto 0}
+.share .controls{margin:0}
+.share button:hover:not(:disabled){background:#f8eef0}
+.downloads button{font-size:15px;font-weight:600;padding:10px 16px}
+#download-status:empty{display:none}
 .share input{display:block;width:min(100%,400px);margin:8px auto 0;padding:7px;font:14px Arial,sans-serif}
 .share [hidden]{display:none}
 .share [role="status"]{margin:6px 0 0;font:13px/1.45 Arial,sans-serif;color:#594b43}
@@ -80,12 +82,16 @@ footer .footer-byline{font:12px/1.5 Arial,sans-serif;color:#756a69;margin:6px au
 <section class="prompt-option" aria-labelledby="self-heading"><h3 id="self-heading">Write about your own memories</h3><ul id="writing-questions"></ul></section>
 <section class="prompt-option" aria-labelledby="interview-heading"><h3 id="interview-heading">Interview someone about their memories</h3><ul id="interview-questions"></ul></section>
 </div></div>
-<div class="share">
-  <button id="share-prompt" type="button">Share this prompt</button>
+<hr><div class="downloads"><button type="button" data-download="fillable">Download the fillable PDF worksheet</button></div><p class="download-help">Type directly into the PDF or print it and write by hand.</p><p id="download-status" role="status" style="font:12px Arial,sans-serif;margin:0 0 12px"></p><div class="share">
+  <div class="controls prompt-navigation">
+    <button id="prev" aria-label="Previous prompt"><span aria-hidden="true">←</span> Previous</button>
+    <button id="current">This week’s prompt</button>
+    <button id="next" aria-label="Next prompt">Next <span aria-hidden="true">→</span></button>
+    <button id="share-prompt" type="button">Share this prompt</button>
+  </div>
   <p id="share-status" role="status"></p>
   <input id="share-link" type="url" aria-label="Link to this prompt" readonly hidden>
-</div>
-<hr><div class="download-label">Download the free worksheet</div><div class="downloads"><button type="button" data-download="fillable">Fillable PDF</button></div><p class="download-help">Type directly into the PDF or print it and write by hand.</p><p id="download-status" role="status" style="font:12px Arial,sans-serif;margin:0 0 12px"></p><div class="controls"><button id="prev" aria-label="Previous prompt"><span aria-hidden="true">←</span> Previous</button><button id="next" aria-label="Next prompt">Next <span aria-hidden="true">→</span></button><button id="current">This week’s prompt</button></div><div class="subscribe-cta"><a href="https://c375e57b.sibforms.com/v2/serve/MUIFACHfKODfsjlyDqmMyQHBJDe7PG5XRWwiiPXdNTaaXNKQRtk6TFQTq2j78XnBQaDGUnVngDjgUpsFNaP0ZSCNwlAP5DsyFd83Emvkfu_JW5c8UyQozYhF6W55P3HjOPZFML4ssKz770v9z0YCS1upTgaSHu5baJrLdqg3jVebHyI-s0XHmzw0j6sHWp281di23bYFO96R4tgBRg==" target="_blank" rel="noopener noreferrer">Get a New Prompt Every Monday</a><p>Subscribe for free. Weekly email delivery is being prepared.</p></div><div class="controls archive-controls" id="archive-section"><label for="archive" class="eyebrow">Browse earlier prompts</label><select id="archive"></select></div></section><footer><p class="services-tag">Your stories. Your voice. Your legacy.</p><p class="contact-email" id="contact"><a href="mailto:hello@dskerr.com?subject=Memories%20website%20inquiry">Email me</a></p><p class="footer-links"><a href="https://onegoodthing.dskerr.com/">Visit One Good Thing</a><br>A daily assortment of thoughts, curiosities, and occasional nonsense.</p><p class="footer-byline">Deborah Kerr</p></footer><noscript>Please enable JavaScript to view the weekly writing prompts.</noscript></main><script src="./downloads.js?v=6"></script><script>
+</div><div class="subscribe-cta"><a href="https://c375e57b.sibforms.com/v2/serve/MUIFACHfKODfsjlyDqmMyQHBJDe7PG5XRWwiiPXdNTaaXNKQRtk6TFQTq2j78XnBQaDGUnVngDjgUpsFNaP0ZSCNwlAP5DsyFd83Emvkfu_JW5c8UyQozYhF6W55P3HjOPZFML4ssKz770v9z0YCS1upTgaSHu5baJrLdqg3jVebHyI-s0XHmzw0j6sHWp281di23bYFO96R4tgBRg==" target="_blank" rel="noopener noreferrer">Get a New Prompt Every Monday</a><p>Subscribe for free. Weekly email delivery is being prepared.</p></div><div class="controls archive-controls" id="archive-section"><label for="archive" class="eyebrow">Browse earlier prompts</label><select id="archive"></select></div></section><footer><p class="services-tag">Your stories. Your voice. Your legacy.</p><p class="contact-email" id="contact"><a href="mailto:hello@dskerr.com?subject=Memories%20website%20inquiry">Email me</a></p><p class="footer-links"><a href="https://onegoodthing.dskerr.com/">Visit One Good Thing</a><br>A daily assortment of thoughts, curiosities, and occasional nonsense.</p><p class="footer-byline">Deborah Kerr</p></footer><noscript>Please enable JavaScript to view the weekly writing prompts.</noscript></main><script src="./downloads.js?v=6"></script><script>
 const questions=[
   "What do you remember about your grandmother’s kitchen?",
   "What was the first job you were paid to do? How old were you, what did the work involve, and how much did you earn?",
