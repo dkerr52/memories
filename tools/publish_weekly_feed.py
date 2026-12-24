@@ -54,7 +54,22 @@ def make_feed(day, first, prompts):
         "href": FEED, "rel": "self", "type": "application/rss+xml",
     })
     index = (day - first).days // 7
-    if 0 <= index < len(prompts):
+    if day == first - timedelta(weeks=1):
+        stamp = day.isoformat()
+        item = ET.SubElement(channel, "item")
+        ET.SubElement(item, "title").text = "Welcome to Did I Ever Tell You About …?"
+        ET.SubElement(item, "link").text = SITE
+        ET.SubElement(item, "guid", {"isPermaLink": "false"}).text = SITE + "welcome/" + stamp
+        ET.SubElement(item, "pubDate").text = format_datetime(
+            datetime.combine(day, time.min, EASTERN)
+        )
+        ET.SubElement(item, "description").text = (
+            "<p>Your stories deserve to be remembered. Beginning Monday, January 4, "
+            "you'll receive a free weekly prompt to help you capture and preserve your "
+            "family memories, one story at a time.</p>"
+            '<p><a href="' + SITE + '">Explore Did I Ever Tell You About …?</a></p>'
+        )
+    elif 0 <= index < len(prompts):
         title, question, writing, interviews = prompts[index]
         stamp = (first + timedelta(weeks=index)).isoformat()
         link = SITE + "?prompt=" + stamp
