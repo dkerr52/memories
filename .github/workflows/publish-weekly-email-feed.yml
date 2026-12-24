@@ -1,0 +1,40 @@
+name: Publish weekly Memories email feed
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - index.html
+      - tools/publish_weekly_feed.py
+      - .github/workflows/publish-weekly-email-feed.yml
+  schedule:
+    # Refresh before midnight Eastern, with retries in both UTC offsets.
+    - cron: '17,37 3,4 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: memories-weekly-email-feed
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1
+      - name: Generate feed and publish if changed
+        shell: bash
+        run: |
+          python3 tools/publish_weekly_feed.py
+          git add email-feed.xml
+          if git diff --cached --quiet; then
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Update Memories weekly email feed"
+          git pull --rebase origin main
+          git push origin HEAD:main
