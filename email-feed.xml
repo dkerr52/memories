@@ -1,0 +1,10 @@
+<?xml version='1.0' encoding='utf-8'?>
+<rss xmlns:ns0="http://www.w3.org/2005/Atom" version="2.0">
+  <channel>
+    <title>Did I Ever Tell You About …?</title>
+    <link>https://memories.dskerr.com/</link>
+    <description>Free weekly prompts to help you preserve your family memories.</description>
+    <language>en-us</language>
+    <ns0:link href="https://raw.githubusercontent.com/dkerr52/memories/main/email-feed.xml" rel="self" type="application/rss+xml" />
+  </channel>
+</rss>
