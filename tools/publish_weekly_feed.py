@@ -89,6 +89,7 @@ def make_feed(day, first, prompts):
             + group("Write about your own memories", writing)
             + group("Interview someone about their memories", interviews)
             + '<p><a href="' + escape(link, quote=True) + '">Download the free fillable PDF worksheet</a></p>'
+            + '<p>Need help remembering? <a href="' + SITE + 'joggers.html">Explore Memory Joggers</a>.</p>'
         )
     ET.indent(rss)
     return ET.tostring(rss, encoding="utf-8", xml_declaration=True) + b"\n"
