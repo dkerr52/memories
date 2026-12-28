@@ -6,5 +6,12 @@
     <description>Free weekly prompts to help you preserve your family memories.</description>
     <language>en-us</language>
     <ns0:link href="https://raw.githubusercontent.com/dkerr52/memories/main/email-feed.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>Welcome to Did I Ever Tell You About …?</title>
+      <link>https://memories.dskerr.com/</link>
+      <guid isPermaLink="false">https://memories.dskerr.com/welcome/2026-12-28</guid>
+      <pubDate>Mon, 28 Dec 2026 00:00:00 -0500</pubDate>
+      <description>&lt;p&gt;Your stories deserve to be remembered. Beginning Monday, January 4, you'll receive a free weekly prompt to help you capture and preserve your family memories, one story at a time.&lt;/p&gt;&lt;p&gt;&lt;a href="https://memories.dskerr.com/"&gt;Explore Did I Ever Tell You About …?&lt;/a&gt;&lt;/p&gt;</description>
+    </item>
   </channel>
 </rss>
