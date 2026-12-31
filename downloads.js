@@ -22,18 +22,23 @@ if(n===1){
       paragraph(question,normal,11,14,66);
     }
   }
-  paragraph(item.question,bold,12,16);
-  y+=8;
-  text(item.writingHeading,54,y,11,bold,maroon);
-  y+=15;
-  followUps(item.writing);
-  y+=9;
-  text(item.interviewHeading,54,y,11,bold,maroon);
-  y+=15;
-  followUps(item.interview);
-  y+=7;
-  paragraph(guidance,italic,10,13);
-  y+=8;
+  if(Array.isArray(item.combined)){
+    followUps(item.combined);
+    y+=12;
+  }else{
+    paragraph(item.question,bold,12,16);
+    y+=8;
+    text(item.writingHeading,54,y,11,bold,maroon);
+    y+=15;
+    followUps(item.writing);
+    y+=9;
+    text(item.interviewHeading,54,y,11,bold,maroon);
+    y+=15;
+    followUps(item.interview);
+    y+=7;
+    paragraph(guidance,italic,10,13);
+    y+=8;
+  }
 }
 text(n===2?"The story continued":"The story",54,y,11,bold);y+=12;
 if(n===1){text("Type below, or print and write by hand.",54,y,10);y+=12}
