@@ -52,7 +52,6 @@ header .intro{margin:7px auto 0;max-width:530px;font-size:14px}
 .downloads{margin:9px 0 11px;gap:9px}
 .downloads button{padding:8px 12px}
 .controls{margin-top:12px}
-.archive-controls{margin-top:10px}
 footer{padding:19px 8px}
 footer .services-tag{margin-bottom:5px}
 footer .footer-links{font:13px/1.5 Arial,sans-serif;margin:10px auto}
@@ -80,13 +79,12 @@ footer .footer-byline{font:12px/1.5 Arial,sans-serif;color:#756a69;margin:6px au
 <hr><div class="downloads"><button type="button" data-download="fillable">Download the fillable PDF worksheet</button></div><p id="download-status" role="status" style="font:12px Arial,sans-serif;margin:0 0 12px"></p><div class="joggers-cta"><a href="./joggers.html">Memory Resources</a></div><div class="share">
   <div class="controls prompt-navigation">
     <button id="prev" aria-label="Previous prompt"><span aria-hidden="true">←</span> Previous</button>
-    <button id="current">This week’s prompt</button>
     <button id="next" aria-label="Next prompt">Next <span aria-hidden="true">→</span></button>
     <button id="share-prompt" type="button">Share this prompt</button>
   </div>
   <p id="share-status" role="status"></p>
   <input id="share-link" type="url" aria-label="Link to this prompt" readonly hidden>
-</div><div class="subscribe-cta"><a href="https://c375e57b.sibforms.com/v2/serve/MUIFACHfKODfsjlyDqmMyQHBJDe7PG5XRWwiiPXdNTaaXNKQRtk6TFQTq2j78XnBQaDGUnVngDjgUpsFNaP0ZSCNwlAP5DsyFd83Emvkfu_JW5c8UyQozYhF6W55P3HjOPZFML4ssKz770v9z0YCS1upTgaSHu5baJrLdqg3jVebHyI-s0XHmzw0j6sHWp281di23bYFO96R4tgBRg==" target="_blank" rel="noopener noreferrer">Sign Up for a Free Prompt Every Monday</a><p>Look for your free weekly memory prompt every Monday. If you don’t see it in your inbox, please check your Spam, Junk, or Promotions folder.</p></div><div class="controls archive-controls" id="archive-section"><label for="archive" class="eyebrow">Browse earlier prompts</label><select id="archive"></select></div></section><footer><p class="services-tag">Your stories. Your voice. Your legacy.</p><p class="contact-email" id="contact"><a href="mailto:hello@dskerr.com?subject=Memories%20website%20inquiry">Contact Debbie</a></p><p class="footer-links"><a href="https://onegoodthing.dskerr.com/">Visit One Good Thing</a><br>A daily assortment of thoughts, curiosities, and occasional nonsense.</p><p class="footer-byline">Deborah Kerr</p></footer><noscript>Please enable JavaScript to view the weekly writing prompts.</noscript></main><script src="./downloads.js?v=6"></script><script>
+</div><div class="subscribe-cta"><a href="https://c375e57b.sibforms.com/v2/serve/MUIFACHfKODfsjlyDqmMyQHBJDe7PG5XRWwiiPXdNTaaXNKQRtk6TFQTq2j78XnBQaDGUnVngDjgUpsFNaP0ZSCNwlAP5DsyFd83Emvkfu_JW5c8UyQozYhF6W55P3HjOPZFML4ssKz770v9z0YCS1upTgaSHu5baJrLdqg3jVebHyI-s0XHmzw0j6sHWp281di23bYFO96R4tgBRg==" target="_blank" rel="noopener noreferrer">Sign Up for a Free Prompt Every Monday</a><p>Look for your free weekly memory prompt every Monday. If you don’t see it in your inbox, please check your Spam, Junk, or Promotions folder.</p></div></section><footer><p class="services-tag">Your stories. Your voice. Your legacy.</p><p class="contact-email" id="contact"><a href="mailto:hello@dskerr.com?subject=Memories%20website%20inquiry">Contact Debbie</a></p><p class="footer-links"><a href="https://onegoodthing.dskerr.com/">Visit One Good Thing</a><br>A daily assortment of thoughts, curiosities, and occasional nonsense.</p><p class="footer-byline">Deborah Kerr</p></footer><noscript>Please enable JavaScript to view the weekly writing prompts.</noscript></main><script src="./downloads.js?v=6"></script><script>
 const questions=[
   "What do you remember about your grandmother’s kitchen?",
   "What was the first job you were paid to do? How old were you, what did the work involve, and how much did you earn?",
@@ -286,7 +284,6 @@ const promptDate=index=>new Date(start+index*week).toISOString().slice(0,10);
 const requestedIndex=questions.findIndex((_,index)=>promptDate(index)===requestedPrompt);
 let i=requestedIndex>=0&&requestedIndex<=latest?requestedIndex:latest;
 const el=id=>document.getElementById(id);const fmt=new Intl.DateTimeFormat('en-US',{timeZone:'UTC',month:'long',day:'numeric',year:'numeric'});
-for(let j=0;j<=latest;j++){const opt=document.createElement('option');opt.value=j;opt.textContent=titles[j]+' — '+fmt.format(start+j*week);el('archive').append(opt)}
 function renderFollowUps(id,followUps){
   el(id).replaceChildren(...followUps.map(question=>{
     const li=document.createElement('li');
@@ -299,8 +296,8 @@ function render(){
   el('share-link').hidden=true;
   el('question').textContent=titles[i];
   renderFollowUps('followup-questions',combinedQuestions[i]);
-  el('label').textContent=today()<start?'A sneak peek at our first prompt':i===latest && today()<start+questions.length*week?'This week’s prompt':'From the prompt archive';el('date').textContent='Week of '+fmt.format(start+i*week);el('prev').disabled=i===0;el('next').disabled=i===latest;el('archive').value=i}
-el('prev').onclick=()=>{if(i>0){i--;render()}};el('next').onclick=()=>{if(i<latest){i++;render()}};el('current').onclick=()=>{i=latest;render()};el('archive').onchange=e=>{i=Number(e.target.value);render()};render();
+  el('label').textContent=today()<start?'A sneak peek at our first prompt':i===latest && today()<start+questions.length*week?'This week’s prompt':'From the prompt archive';el('date').textContent='Week of '+fmt.format(start+i*week);el('prev').disabled=i===0;el('next').disabled=i===latest}
+el('prev').onclick=()=>{if(i>0){i--;render()}};el('next').onclick=()=>{if(i<latest){i++;render()}};render();
 el('share-prompt').onclick=async()=>{
   const url=new URL(window.location.pathname,window.location.origin);
   url.searchParams.set('prompt',promptDate(i));
