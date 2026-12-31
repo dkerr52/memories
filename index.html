@@ -84,7 +84,7 @@ footer .footer-byline{font:12px/1.5 Arial,sans-serif;color:#756a69;margin:6px au
   </div>
   <p id="share-status" role="status"></p>
   <input id="share-link" type="url" aria-label="Link to this prompt" readonly hidden>
-</div><div class="subscribe-cta"><a href="https://c375e57b.sibforms.com/v2/serve/MUIFACHfKODfsjlyDqmMyQHBJDe7PG5XRWwiiPXdNTaaXNKQRtk6TFQTq2j78XnBQaDGUnVngDjgUpsFNaP0ZSCNwlAP5DsyFd83Emvkfu_JW5c8UyQozYhF6W55P3HjOPZFML4ssKz770v9z0YCS1upTgaSHu5baJrLdqg3jVebHyI-s0XHmzw0j6sHWp281di23bYFO96R4tgBRg==" target="_blank" rel="noopener noreferrer">Sign Up for a Free Prompt Every Monday</a><p>Look for your free weekly memory prompt every Monday. If you don’t see it in your inbox, please check your Spam, Junk, or Promotions folder.</p></div></section><footer><p class="services-tag">Your stories. Your voice. Your legacy.</p><p class="contact-email" id="contact"><a href="mailto:hello@dskerr.com?subject=Memories%20website%20inquiry">Contact Debbie</a></p><p class="footer-links"><a href="https://onegoodthing.dskerr.com/">Visit One Good Thing</a><br>A daily assortment of thoughts, curiosities, and occasional nonsense.</p><p class="footer-byline">Deborah Kerr</p></footer><noscript>Please enable JavaScript to view the weekly writing prompts.</noscript></main><script src="./downloads.js?v=6"></script><script>
+</div><div class="subscribe-cta"><a href="https://c375e57b.sibforms.com/v2/serve/MUIFACHfKODfsjlyDqmMyQHBJDe7PG5XRWwiiPXdNTaaXNKQRtk6TFQTq2j78XnBQaDGUnVngDjgUpsFNaP0ZSCNwlAP5DsyFd83Emvkfu_JW5c8UyQozYhF6W55P3HjOPZFML4ssKz770v9z0YCS1upTgaSHu5baJrLdqg3jVebHyI-s0XHmzw0j6sHWp281di23bYFO96R4tgBRg==" target="_blank" rel="noopener noreferrer">Sign Up for a Free Prompt Every Monday</a><p>Look for your free weekly memory prompt every Monday. If you don’t see it in your inbox, please check your Spam, Junk, or Promotions folder.</p></div></section><footer><p class="services-tag">Your stories. Your voice. Your legacy.</p><p class="contact-email" id="contact"><a href="mailto:hello@dskerr.com?subject=Memories%20website%20inquiry">Contact Debbie</a></p><p class="footer-links"><a href="https://onegoodthing.dskerr.com/">Visit One Good Thing</a><br>A daily assortment of thoughts, curiosities, and occasional nonsense.</p><p class="footer-byline">Deborah Kerr</p></footer><noscript>Please enable JavaScript to view the weekly writing prompts.</noscript></main><script src="./downloads.js?v=7"></script><script>
 const questions=[
   "What do you remember about your grandmother’s kitchen?",
   "What was the first job you were paid to do? How old were you, what did the work involve, and how much did you earn?",
@@ -210,9 +210,9 @@ const interviews=[
 ];
 const combinedQuestions=[
   [
-    "What could you see, hear, or smell in her kitchen?",
-    "What was your favorite dish she made?",
-    "Did you ever help her cook?"
+    "What do you remember most about her kitchen?",
+    "What did she cook that you especially enjoyed?",
+    "What memories do you have of spending time with her in the kitchen?"
   ],
   [
     "What was your first job, and how old were you?",
@@ -327,5 +327,5 @@ el('share-prompt').onclick=async()=>{
     link.select();
   }
 };
-document.querySelectorAll('[data-download]').forEach(btn=>btn.addEventListener('click',async()=>{const status=el('download-status'),buttons=[...document.querySelectorAll('[data-download]')];buttons.forEach(b=>b.disabled=true);status.textContent='Preparing your download…';const stamp=start+i*week;const item={title:titles[i],question:questions[i],writing:writingQuestions[i],interview:interviews[i],writingHeading:'Write about your own memories',interviewHeading:'Interview someone about their memories',date:fmt.format(stamp),iso:new Date(stamp).toISOString().slice(0,10)};try{await window.memoriesDownload(btn.dataset.download,item);status.textContent='Your document is ready.'}catch(err){console.error(err);status.textContent='The download could not be prepared. Please try again.'}finally{buttons.forEach(b=>b.disabled=false)}}));
+document.querySelectorAll('[data-download]').forEach(btn=>btn.addEventListener('click',async()=>{const status=el('download-status'),buttons=[...document.querySelectorAll('[data-download]')];buttons.forEach(b=>b.disabled=true);status.textContent='Preparing your download…';const stamp=start+i*week;const item={title:titles[i],question:questions[i],writing:writingQuestions[i],interview:interviews[i],combined:i===0?combinedQuestions[i]:undefined,writingHeading:'Write about your own memories',interviewHeading:'Interview someone about their memories',date:fmt.format(stamp),iso:new Date(stamp).toISOString().slice(0,10)};try{await window.memoriesDownload(btn.dataset.download,item);status.textContent='Your document is ready.'}catch(err){console.error(err);status.textContent='The download could not be prepared. Please try again.'}finally{buttons.forEach(b=>b.disabled=false)}}));
 </script></body></html>
